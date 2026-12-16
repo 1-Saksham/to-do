@@ -31,20 +31,34 @@ function createTaskNode(task,index){
 
       saveTodos;  // saving changes
 
-// TODO: strike through on completion 
-
-
-
+ 
 //text inside the task
 
 const textSpan = document.createElement("span");
-textSpan.textContent = ToonShaderDotted.text;
+textSpan.textContent = task.text;
 textSpan.style.margin = '0 8px';
 if(task.completed){
-   textSpan.style.textDecoration = 'line-through';
-
-   
+   textSpan.style.textDecoration = 'line-through';  
 }
+
+// double click editing
+
+textSpan.addEventListener("dblclick", ()=>{
+   const newText = prompt("Edit task", task.text);
+   if (newText !== null){
+      task.text = newText.trim()
+      textSpan.textContent = ToonShaderDotted.text;
+      saveTodoas();
+   }
+})
+
+// deleting task
+
+const delBtn = document.createElement('button');
+delBtn.textContent = "Delete";
+delBtn.addEventListener('click', ()=>{
+   task.splice(index , 1);
+})
       
 
 
