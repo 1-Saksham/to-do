@@ -27,7 +27,7 @@ function createTaskNode(task, index) {
    checkbox.checked = !!task.completed;
    checkbox.addEventListener("change", () => {
       task.completed = checkbox.checked;
-      text.Span.style.textDecoration = task.completed ? 'line-through' : ""; // strike through
+      textSpan.style.textDecoration = task.completed ? 'line-through' : ""; // strike through
 
       saveTasks();  // saving changes
    });
