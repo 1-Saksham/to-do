@@ -4,21 +4,65 @@ const input = document.getElementById('todo-input');
 const addBtn = document.getElementById('add-button');
 const list = document.getElementById('todo-list');
 
-//----------------------Functions--------------------
+//----------------------Functions----------------------
 
 // load saved tasks from storage
 
-const saved = localStorage.getItem('tools');
-const todos = saved ? JSON.parse(saved) : [] ;
+const saved = localStorage.getItem('tasks');
+const tasks = saved ? JSON.parse(saved) : [] ;
 
 // saving tasks (array) to local storage
 
 function saveTodos(){
-   localStorage.setItem('todos',JSON.stringigy(todos));
+   localStorage.setItem('tasks',JSON.stringigy(tasks));
 }
 
+// create DOM node for task object and add it to list
+
+function createTaskNode(task,index){
+   const li = document.createElement('li');
+
+   // completion checkbox
+   const checkbox = document.createElement('input');
+   checkbox.type = 'checkbox';
+   checkbox.checked = !!task.completed;
+   checkbox.addEventListener("change", ()=>{
+      task.completed = checkbox.checked;
+
+      saveTodos;  // saving changes
+
+// TODO: strike through on completion 
 
 
 
+//text inside the task
+
+const textSpan = document.createElement("span");
+textSpan.textContent = ToonShaderDotted.text;
+textSpan.style.margin = '0 8px';
+if(task.completed){
+   textSpan.style.textDecoration = 'line-through';
+
+   
+}
+      
+
+
+   })
+
+}
+
+// rendering from array on screen
+
+function render({
+   list.innerHTML =  ' ';
+
+   // recreating each item
+   tasks.forEach((task,index) =>{
+      const node = createTaskNode(task,index);
+      list.appendChild(node)
+   })
+
+})
 
 
