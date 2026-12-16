@@ -1,3 +1,4 @@
+
 //DOM selection
 
 const input = document.getElementById('todo-input');
@@ -13,15 +14,14 @@ const tasks = saved ? JSON.parse(saved) : [] ;
 
 // saving tasks (array) to local storage
 
-function saveTodos(){
-   localStorage.setItem('tasks',JSON.stringigy(tasks));
+function saveTasks(){
+   localStorage.setItem('tasks',JSON.stringify(tasks));
 }
 
 // create DOM node for task object and add it to list
 
 function createTaskNode(task,index){
    const li = document.createElement('li');
-
    // completion checkbox
    const checkbox = document.createElement('input');
    checkbox.type = 'checkbox';
@@ -29,9 +29,9 @@ function createTaskNode(task,index){
    checkbox.addEventListener("change", ()=>{
       task.completed = checkbox.checked;
 
-      saveTodos;  // saving changes
+      saveTasks();  // saving changes
+   });
 
- 
 //text inside the task
 
 const textSpan = document.createElement("span");
@@ -47,8 +47,8 @@ textSpan.addEventListener("dblclick", ()=>{
    const newText = prompt("Edit task", task.text);
    if (newText !== null){
       task.text = newText.trim()
-      textSpan.textContent = ToonShaderDotted.text;
-      saveTodoas();
+      textSpan.textContent = task.text;
+      saveTasks();
    }
 })
 
@@ -57,19 +57,22 @@ textSpan.addEventListener("dblclick", ()=>{
 const delBtn = document.createElement('button');
 delBtn.textContent = "Delete";
 delBtn.addEventListener('click', ()=>{
-   task.splice(index , 1);
+   tasks.splice(index , 1);
+   render();
+   saveTasks();
 })
-      
 
-
-   })
+li.appendChild(checkbox);
+li.appendChild(textSpan);
+li.appendChild(delBtn);
+return li;
 
 }
 
 // rendering from array on screen
 
-function render({
-   list.innerHTML =  ' ';
+function render(){
+   list.innerHTML =  '';
 
    // recreating each item
    tasks.forEach((task,index) =>{
@@ -77,6 +80,21 @@ function render({
       list.appendChild(node)
    })
 
-})
+}
 
+//add tasks
 
+function addTask(){
+   const text = input.value.trim();
+   if (!text){
+      return;
+   }
+
+   tasks.push({text,completed:false});
+   input.value = '';
+   render();
+   saveTasks();
+}
+
+addBtn.addEventListener("click",addTask);
+render();
